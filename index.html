@@ -115,6 +115,15 @@ canvas{pointer-events:none}
   transition:transform 4s cubic-bezier(.12,.8,.15,1)}
 #wheel span{position:absolute;inset:0;padding-top:7%;font-size:clamp(38px,12vw,58px);line-height:1}
 .fall{position:fixed;top:-60px;z-index:20;pointer-events:none}
+/* ---------- Phones: bigger stars and text ---------- */
+@media (max-width:599px){
+  #text{top:auto;bottom:calc(17.5vh + min(78vw,40vh) + 16px);padding:0 16px;
+    font-size:clamp(20px,min(7vw,3.5vh),32px);line-height:1.25}
+  .star{width:clamp(66px,min(24vw,12.5vh),100px);height:clamp(66px,min(24vw,12.5vh),100px);margin:calc(clamp(66px,min(24vw,12.5vh),100px) / -2)}
+  @keyframes twinkle{from{transform:scale(.72) rotate(-8deg);opacity:.8}to{transform:scale(1) rotate(8deg)}}
+  .star.lit svg{transform:scale(1.05)}
+  #next{font-size:21px;padding:15px 30px}
+}
 @media (prefers-reduced-motion:reduce){
   #aurora i,.star svg,#heart.full,#rays,#upper,#legs,.tear,.happy #boy{animation:none}
   .up{display:none}}
@@ -324,7 +333,7 @@ const lanternPic = picture(160, q => {
 const small = innerWidth < 600;
 const starField = Array.from({ length: small ? 150 : 260 }, (_, i) => ({
   x: Math.random(), y: rnd(0, .88), a: rnd(0, 6.28), speed: rnd(350, 1100),
-  big: i % 9 === 0, size: i % 9 === 0 ? rnd(1.6, 2.4) : rnd(.6, 1.6), depth: rnd(.3, 1),
+  big: i % 9 === 0, size: (i % 9 === 0 ? rnd(1.6, 2.4) : rnd(.6, 1.6)) * (small ? 1.4 : 1), depth: rnd(.3, 1),
   color: ["#ffffff", "#dfe5ff", "#ffeec2", "#ffd9e6"][i % 4]
 }));
 const clouds = [{ x: .1, y: .07, s: 1 }, { x: .6, y: .13, s: 1.3 }, { x: .95, y: .04, s: .8 }];
