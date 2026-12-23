@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Anjali</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{height:100vh;height:100dvh;overflow:hidden;font-family:Mukta,sans-serif;background:#07102a}
+button,a.btn{font:700 18px Mukta,sans-serif;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* ---------- Night sky ---------- */
+#night{color:#fff3dc}
+#sky,#glow,#aurora,canvas{position:fixed;inset:0;width:100%;height:100%}
+#sky{background:linear-gradient(#050822,#171c58 42%,#5d2b76 74%,#d8627a 97%)}
+#aurora{overflow:hidden;filter:blur(50px);opacity:.4}
+#aurora i{position:absolute;width:80vmax;height:26vmax;border-radius:50%;
+  animation:flow 12s ease-in-out infinite alternate}
+#aurora i:nth-child(1){left:-20%;top:14%;background:#6f49ff}
+#aurora i:nth-child(2){right:-25%;top:42%;background:#ff4f91;animation-delay:-6s}
+@keyframes flow{from{transform:translateX(-10vmax) rotate(-14deg)}to{transform:translateX(16vmax) rotate(8deg)}}
+#glow{opacity:0;transition:opacity 1.5s;
+  background:radial-gradient(circle at 50% 66%,#ff7fa888,#ffb35c44 38%,transparent 66%)}
+canvas{pointer-events:none}
+#hill{position:fixed;left:50%;bottom:0;width:max(100vw,700px);height:15vh;transform:translateX(-50%)}
+#couple{position:fixed;left:50%;bottom:11.5vh;height:8.5vh;transform:translateX(-50%)}
+
+#text{position:fixed;left:0;right:0;top:30%;max-width:620px;margin:auto;padding:0 24px;z-index:2;
+  text-align:center;font-size:clamp(18px,5vw,28px);font-weight:500;line-height:1.35;
+  text-wrap:balance;transition:opacity .4s,transform .4s;text-shadow:0 2px 14px #000c}
+#text.out{opacity:0;transform:translateY(10px)}
+#heart{position:fixed;left:50%;bottom:17.5vh;z-index:2;width:min(78vw,40vh,430px);aspect-ratio:1;
+  transform:translateX(-50%) scale(.8);opacity:0;visibility:hidden;
+  transition:opacity 1.2s,transform 1.2s cubic-bezier(.3,1.5,.5,1)}
+#heart.show{opacity:1;visibility:visible;transform:translateX(-50%)}
+#heart>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#heart line{stroke:#ffe09a;stroke-width:1;stroke-linecap:round;stroke-dasharray:80;stroke-dashoffset:80;
+  transition:stroke-dashoffset 1s ease-in-out;filter:drop-shadow(0 0 2px #ffb347)}
+#heart line.on{stroke-dashoffset:0}
+#fill{fill:url(#love);opacity:0;transition:opacity 1.5s}
+.full #fill{opacity:.55}
+#heart.full{animation:beat 1.5s ease-in-out 1s infinite}
+@keyframes beat{0%,40%,100%{transform:translateX(-50%)}20%{transform:translateX(-50%) scale(1.04)}}
+.star{position:absolute;width:64px;height:64px;margin:-32px;background:none;border:0;border-radius:50%}
+.star svg{display:block;width:100%;animation:twinkle 1.7s ease-in-out infinite alternate}
+.star path{fill:#fff;transition:fill .4s}
+@keyframes twinkle{from{transform:scale(.5) rotate(-8deg);opacity:.65}to{transform:scale(.8) rotate(8deg)}}
+.star.lit svg{animation:none;transform:scale(.95);transition:transform .5s cubic-bezier(.3,2,.5,1);
+  filter:drop-shadow(0 0 8px #ffd27a) drop-shadow(0 0 20px #ff8f5a)}
+.star.lit path{fill:#ffe9a8}
+.star::after{content:"";position:absolute;inset:0;border:2px solid #ffd27a;border-radius:50%;opacity:0}
+.star.lit::after{animation:ring .9s ease-out}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(2.4);opacity:0}}
+#next{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;z-index:3;
+  padding:13px 28px;border:0;border-radius:40px;background:#fff3cf;color:#8f1440;
+  box-shadow:0 6px 26px #7a103a88;animation:fade .8s both}
+@keyframes fade{from{opacity:0;transform:scale(.7)}}
+
+/* ---------- Funny ending ---------- */
+#fun{position:fixed;inset:0;z-index:5;overflow:hidden auto;background:#ffcb45;color:#4a1030;
+  visibility:hidden;clip-path:circle(0 at 50% 62%);transition:clip-path 1.4s ease-in-out}
+#fun.show{visibility:visible;clip-path:circle(150% at 50% 62%)}
+#rays{position:fixed;left:50%;top:40%;width:220vmax;height:220vmax;margin:-110vmax;pointer-events:none;
+  background:radial-gradient(circle,#fff6cfdd,transparent 24%),
+    repeating-conic-gradient(#ffc233 0 10deg,#ffd966 10deg 20deg);animation:turn 70s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.up{position:fixed;bottom:-80px;pointer-events:none;line-height:1;animation:up linear infinite}
+@keyframes up{0%{transform:translate(0,0) rotate(-12deg);opacity:0}10%{opacity:.6}
+  50%{transform:translate(30px,-60vh) rotate(12deg)}90%{opacity:.6}
+  100%{transform:translate(0,-118vh) rotate(-12deg);opacity:0}}
+.panel{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:clamp(12px,2.2vh,22px);text-align:center;
+  padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+.panel h1{font:400 clamp(42px,12.5vw,80px)/1.05 "Yatra One",serif;color:#d3165a;
+  text-shadow:-3px -3px 0 #fff,3px -3px 0 #fff,-3px 3px 0 #fff,3px 3px 0 #fff,0 8px 0 #0002}
+#pair{display:flex;align-items:center;justify-content:center;gap:10px}
+#boy{height:min(37vh,320px);width:auto;overflow:visible}
+#us{width:min(38vw,200px);aspect-ratio:1;object-fit:cover;border-radius:50%;
+  border:6px solid #fff;box-shadow:0 0 0 5px #d3165a,0 14px 24px #0003;transform:rotate(5deg)}
+#upper{animation:squat 1.6s ease-in-out infinite}
+#legs{transform-origin:100px 216px;animation:legs 1.6s ease-in-out infinite}
+@keyframes squat{50%{transform:translateY(22px)}}
+@keyframes legs{50%{transform:scaleY(.4)}}
+.tear{fill:#4db5f5;animation:tear 1.6s ease-in infinite}
+@keyframes tear{0%{transform:translateY(-6px);opacity:0}25%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+.happy #boy{animation:jump .5s ease-in-out infinite alternate}
+@keyframes jump{to{transform:translateY(-18px) rotate(4deg)}}
+.happy #upper,.happy #legs{animation:none}
+.joy{display:none}.happy .joy{display:block}.happy .sad{display:none}
+#count{background:#4a1030;color:#ffe08a;font-weight:700;padding:4px 18px;border-radius:20px}
+.card{position:relative;background:#fff;border-radius:24px;padding:14px 22px;max-width:430px;min-height:58px;
+  font-size:clamp(17px,4.7vw,21px);font-weight:500;line-height:1.35;text-wrap:balance;box-shadow:0 7px 0 #0002}
+#bubble::before{content:"";position:absolute;left:50%;top:-11px;width:24px;height:24px;margin-left:-12px;
+  background:#fff;border-radius:5px;transform:rotate(45deg)}
+#bubble.new{animation:bump .3s}
+@keyframes bump{50%{transform:scale(1.06)}}
+.row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;min-height:66px}
+.btn{display:inline-block;padding:14px 30px;border:0;border-radius:40px;text-decoration:none;
+  background:#d3165a;color:#fff;box-shadow:0 6px 0 #870a35,0 12px 20px #0003}
+.btn:active{translate:0 4px}
+#yes{transition:transform .3s cubic-bezier(.3,2,.5,1);position:relative;z-index:1}
+#no{background:#fff;color:#4a1030;box-shadow:0 6px 0 #c98a1b,0 12px 20px #0002;z-index:9;
+  transition:left .22s ease-out,top .22s ease-out}
+#wheelWrap{position:relative;width:min(84vw,46vh,390px);aspect-ratio:1}
+#wheelWrap::before{content:"";position:absolute;left:50%;top:-16px;z-index:2;transform:translateX(-50%);
+  border:18px solid transparent;border-top:36px solid #4a1030;border-bottom:0}
+#wheelWrap::after{content:"A";position:absolute;inset:39%;z-index:2;border-radius:50%;background:#fff;color:#d3165a;
+  display:grid;place-items:center;font:400 clamp(28px,8vw,42px)/1 "Yatra One",serif;box-shadow:0 4px 12px #0004}
+#wheel{position:absolute;inset:0;border-radius:50%;border:16px solid #d3165a;
+  outline:7px dotted #ffe9a8;outline-offset:-12px;box-shadow:0 10px 26px #0004;
+  transition:transform 4s cubic-bezier(.12,.8,.15,1)}
+#wheel span{position:absolute;inset:0;padding-top:7%;font-size:clamp(38px,12vw,58px);line-height:1}
+.fall{position:fixed;top:-60px;z-index:20;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  #aurora i,.star svg,#heart.full,#rays,#upper,#legs,.tear,.happy #boy{animation:none}
+  .up{display:none}}
+</style>
+</head>
+<body>
+
+<div id="night">
+  <div id="sky"></div>
+  <div id="aurora"><i></i><i></i></div>
+  <div id="glow"></div>
+  <canvas id="bg"></canvas>
+  <svg id="hill" viewBox="0 0 700 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 62Q120 20 240 48T480 40T700 58V100H0Z" fill="#3a1a4e"/>
+    <path d="M0 88Q180 60 350 22Q520 60 700 86V100H0Z" fill="#170a2b"/>
+  </svg>
+  <svg id="couple" viewBox="0 0 90 70" fill="#170a2b" aria-hidden="true">
+    <circle cx="33" cy="17" r="10"/><path d="M14 70Q12 30 32 28Q50 29 50 70Z"/>
+    <circle cx="52" cy="24" r="9"/><path d="M43 22Q46 11 56 15Q66 20 64 48L48 46Z"/>
+    <path d="M42 70Q42 36 55 35Q72 37 74 70Z"/>
+  </svg>
+  <canvas id="c"></canvas>
+  <p id="text" class="out" aria-live="polite"></p>
+  <div id="heart">
+    <svg viewBox="0 0 100 100" id="lineArt" aria-hidden="true">
+      <defs><linearGradient id="love" x2="0" y2="1">
+        <stop stop-color="#ff5f9a"/><stop offset="1" stop-color="#ffb35c"/></linearGradient></defs>
+      <polygon id="fill"/>
+    </svg>
+    <button id="next" hidden>One last thing</button>
+  </div>
+</div>
+
+<div id="fun">
+  <div id="rays"></div>
+  <section class="panel" id="ask">
+    <h1 id="title">Sorry, Anjali!</h1>
+    <div id="pair">
+      <svg id="boy" viewBox="0 0 200 226" role="img" aria-label="A cartoon boy holding his ears to say sorry">
+        <ellipse cx="100" cy="217" rx="52" ry="8" fill="#000" opacity=".15"/>
+        <g id="legs" stroke="#2f3e8f" stroke-width="20" stroke-linecap="round">
+          <path d="M84 178V206M116 178V206"/></g>
+        <g id="upper">
+          <rect x="66" y="126" width="68" height="62" rx="24" fill="#1b998b"/>
+          <path d="M100 172C84 160 86 148 94 149Q99 150 100 155Q101 150 106 149C114 148 116 160 100 172Z" fill="#ffe08a"/>
+          <circle cx="50" cy="82" r="11" fill="#d99567"/><circle cx="150" cy="82" r="11" fill="#d99567"/>
+          <circle cx="100" cy="78" r="51" fill="#eeb083"/>
+          <path d="M48 74C44 28 78 14 104 18C140 14 158 42 152 74C142 60 134 52 126 46C108 58 76 54 64 50C58 56 52 64 48 74Z" fill="#33202a"/>
+          <ellipse cx="68" cy="99" rx="9" ry="5" fill="#ef7f78"/><ellipse cx="132" cy="99" rx="9" ry="5" fill="#ef7f78"/>
+          <g class="sad">
+            <circle cx="80" cy="82" r="12" fill="#33202a"/><circle cx="120" cy="82" r="12" fill="#33202a"/>
+            <circle cx="84" cy="77" r="4.5" fill="#fff"/><circle cx="124" cy="77" r="4.5" fill="#fff"/>
+            <circle cx="76" cy="87" r="2.5" fill="#fff"/><circle cx="116" cy="87" r="2.5" fill="#fff"/>
+            <path d="M67 65L84 60M133 65L116 60M89 111Q100 101 111 111" stroke="#33202a" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path class="tear" d="M129 92Q137 104 129 107Q121 104 129 92Z"/>
+            <path d="M74 142L32 130L46 88M126 142L168 130L154 88" stroke="#eeb083" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </g>
+          <g class="joy">
+            <path d="M69 84Q80 70 91 84M109 84Q120 70 131 84" stroke="#33202a" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M82 98Q100 128 118 98Z" fill="#a3203f"/>
+            <path d="M74 142L30 106L20 62M126 142L170 106L180 62" stroke="#eeb083" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </g>
+        </g>
+      </svg>
+      <img id="us" src="us.jpg" alt="The two of us" onerror="this.remove()" hidden>
+    </div>
+    <div id="count">Uthak baithak: <span id="num">0</span></div>
+    <p class="card" id="bubble" aria-live="polite"></p>
+    <div class="row" id="choices">
+      <button class="btn" id="yes">Yes, forgiven</button>
+      <button class="btn" id="no">No</button>
+    </div>
+    <button class="btn" id="toWheel" hidden>Choose my punishment</button>
+  </section>
+
+  <section class="panel" id="punish" hidden>
+    <h1>My punishment</h1>
+    <div id="wheelWrap"><div id="wheel"></div></div>
+    <p class="card" id="result" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="spin">Spin the wheel</button>
+      <a class="btn" id="send" target="_blank" rel="noopener" hidden>Send him the order</a>
+    </div>
+  </section>
+</div>
+
+<script>
+// ============ EDIT HERE ============
+const myWhatsApp = "";  // your number with 91 first, e.g. "919876543210"
+const speed = 2400;     // opening speed: 3000 = slower, 1800 = faster
+const intro = "My sky went dark when I hurt you. Tap the stars to light it up again.";
+const lines = [
+  "I hurt you, Anjali. I was wrong, and I won't hide behind a \"but\".",
+  "You needed me to understand. I was busy defending myself.",
+  "I miss your laugh. It hurts to know I'm the reason it went quiet.",
+  "I don't want to win against you. I want to be on your side.",
+  "I won't ask you to trust my words. Let me show you, day by day.",
+  "Look what you made, Anjali. It was always yours."
+];
+const askText = "I'm holding my ears and my knees are crying. Will you forgive me?";
+// [what the No button says next, what the boy says]
+const dodges = [
+  ["Hey, no!", "Oops, your finger slipped. Try the other button."],
+  ["Missed me", "That button is scared of you. So am I."],
+  ["Too slow", "Anjali, please. My knees have filed a complaint."],
+  ["Nope", "Even the button is on my side now."],
+  ["Still no?", "There are momos on the other side of that Yes button."],
+  ["Bye!", "The No button got tired and went home. My knees want to go too."]
+];
+const yesText = "She said yes! Thank you, Anjali. My heart is dancing and my knees are free.";
+const punishments = [
+  ["🥟", "Momos treat! Eat as many plates as you want. I'm paying."],
+  ["🏍️", "Long ride! You pick the road, the playlist and every chai stop."],
+  ["🥳", "Party time! You choose the place, and the bill is mine."],
+  ["🍕", "Pizza date! Extra cheese, and the last slice is always yours."]
+];
+// ===================================
+
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const notes = [293.66, 329.63, 369.99, 440, 493.88, 587.33];
+let audio;
+
+// ---------- Sound ----------
+function tone(from, to, length, vol, delay = 0) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  audio = audio || new AC();
+  audio.resume();
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + delay + .02;
+  o.frequency.setValueAtTime(from, t);
+  o.frequency.exponentialRampToValueAtTime(to, t + length);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(.0001, t + length);
+  o.connect(g); g.connect(audio.destination);
+  o.start(t); o.stop(t + length);
+}
+const bell = (f, d = 0) => { tone(f, f, 2.8, .15, d); tone(f * 2, f * 2, 1.8, .05, d); };
+
+// ---------- Screen size ----------
+const cv = $("c"), ctx = cv.getContext("2d");
+const bg = $("bg"), sky = bg.getContext("2d");
+const colors = ["#ffd27a", "#ffb347", "#fff0c9", "#ff9fb0"];
+const pts = [[50, 92], [9, 46], [27, 12], [50, 30], [73, 12], [91, 46]];   // heart of stars
+let W, H, word = null, P = [], running = true, heartDone = false;
+
+function resize() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  [[cv, ctx], [bg, sky]].forEach(([canvas, context]) => {
+    canvas.width = W * d; canvas.height = H * d;
+    context.setTransform(d, 0, 0, d, 0, 0);
+  });
+  if (word && running) { form(word); if (heartDone) traceHeart(); }
+}
+
+// ---------- Pictures drawn once, so everything stays smooth on phones ----------
+function picture(size, paint) {
+  const p = document.createElement("canvas");
+  p.width = p.height = size;
+  paint(p.getContext("2d"));
+  return p;
+}
+function blob(q, x, y, r, stops) {
+  const g = q.createRadialGradient(x, y, 0, x, y, r);
+  stops.forEach(([at, color]) => g.addColorStop(at, color));
+  q.fillStyle = g;
+  q.beginPath(); q.arc(x, y, r, 0, 6.29); q.fill();
+}
+const moonGlow = picture(400, q => blob(q, 200, 200, 200,
+  [[0, "rgba(255,240,195,.75)"], [.3, "rgba(255,225,170,.38)"], [.6, "rgba(200,170,255,.13)"], [1, "rgba(160,140,255,0)"]]));
+const moonPic = picture(400, q => {
+  q.beginPath(); q.arc(200, 200, 196, 0, 6.29); q.clip();
+  const g = q.createRadialGradient(240, 150, 20, 200, 200, 235);
+  g.addColorStop(0, "#fffef4"); g.addColorStop(.6, "#fbeec4"); g.addColorStop(1, "#d9b98a");
+  q.fillStyle = g;
+  q.fillRect(0, 0, 400, 400);
+  [[130, 130, 44], [240, 100, 24], [285, 205, 52], [165, 255, 34], [95, 215, 20],
+   [240, 310, 30], [195, 175, 14], [325, 125, 16], [140, 325, 18]].forEach(([x, y, r]) => {
+    q.fillStyle = "rgba(190,150,100,.28)";
+    q.beginPath(); q.arc(x, y, r, 0, 6.29); q.fill();
+    q.fillStyle = "rgba(255,250,225,.4)";
+    q.beginPath(); q.arc(x + r * .14, y + r * .14, r * .82, 0, 6.29); q.fill();
+  });
+});
+const cloudPic = picture(300, q => {
+  [[70, 150, 60], [120, 138, 70], [180, 146, 72], [235, 154, 58]].forEach(([x, y, r]) =>
+    blob(q, x, y, r, [[0, "rgba(190,180,240,.4)"], [1, "rgba(190,180,240,0)"]]));
+});
+const lanternPic = picture(160, q => {
+  blob(q, 80, 80, 80, [[0, "rgba(255,170,70,.6)"], [1, "rgba(255,120,60,0)"]]);
+  const g = q.createLinearGradient(0, 50, 0, 108);
+  g.addColorStop(0, "#ff8a4a"); g.addColorStop(1, "#ffe9a8");
+  q.fillStyle = g;
+  q.beginPath();
+  q.moveTo(66, 108);
+  q.quadraticCurveTo(50, 54, 80, 52);
+  q.quadraticCurveTo(110, 54, 94, 108);
+  q.fill();
+  q.fillStyle = "#8a3b22";
+  q.fillRect(66, 106, 28, 4);
+});
+
+// ---------- Moon, stars and everything that moves in the night ----------
+const small = innerWidth < 600;
+const starField = Array.from({ length: small ? 150 : 260 }, (_, i) => ({
+  x: Math.random(), y: rnd(0, .88), a: rnd(0, 6.28), speed: rnd(350, 1100),
+  big: i % 9 === 0, size: i % 9 === 0 ? rnd(1.6, 2.4) : rnd(.6, 1.6), depth: rnd(.3, 1),
+  color: ["#ffffff", "#dfe5ff", "#ffeec2", "#ffd9e6"][i % 4]
+}));
+const clouds = [{ x: .1, y: .07, s: 1 }, { x: .6, y: .13, s: 1.3 }, { x: .95, y: .04, s: .8 }];
+const lanterns = Array.from({ length: small ? 8 : 14 }, () =>
+  ({ x: Math.random(), y: rnd(.75, 1.9), depth: rnd(.3, 1), a: rnd(0, 6.28) }));
+const flies = Array.from({ length: 16 }, () => ({ x: Math.random(), y: rnd(.74, .96), a: rnd(0, 6.28) }));
+let begin = 0, last = 0, meteor = null, nextMeteor = 0, aim = 0, shift = 0;
+addEventListener("pointermove", e => aim = (e.clientX / innerWidth - .5) * -36);
+
+function paintSky(now) {
+  if (!begin) { begin = last = now; nextMeteor = now + 900; }
+  const step = calm ? 0 : Math.min(now - last, 50) / 16.7;
+  const age = now - begin;
+  last = now;
+  shift += (aim - shift) * .04 * step;
+  sky.clearRect(0, 0, W, H);
+
+  // Stars fly outward at first, then twinkle and drift
+  const fly = calm ? 1 : 1 - Math.pow(1 - Math.min(age / 2200, 1), 4);
+  starField.forEach(s => {
+    s.x -= .00005 * s.depth * step;
+    if (s.x < -.02) s.x = 1.02;
+    const x = W / 2 + (s.x - .5) * W * fly + shift * s.depth * .5;
+    const y = H * .45 + (s.y - .45) * H * fly;
+    const shine = .5 + Math.sin(now / s.speed + s.a) * .5;
+    sky.fillStyle = s.color;
+    sky.globalAlpha = .2 + shine * .8;
+    sky.beginPath(); sky.arc(x, y, s.size, 0, 6.29); sky.fill();
+    if (s.big) {
+      const r = s.size * (2 + shine * 4);
+      sky.globalAlpha = shine * .85;
+      sky.beginPath();
+      sky.moveTo(x, y - r); sky.quadraticCurveTo(x, y, x + r, y);
+      sky.quadraticCurveTo(x, y, x, y + r); sky.quadraticCurveTo(x, y, x - r, y);
+      sky.quadraticCurveTo(x, y, x, y - r);
+      sky.fill();
+    }
+  });
+
+  // Moon rises from behind the hill to the top corner
+  let m = calm ? 1 : Math.min(age / (speed * 2 + 1200), 1);
+  m = m < .5 ? 2 * m * m : 1 - Math.pow(-2 * m + 2, 2) / 2;
+  const r0 = Math.min(W * .27, H * .17), r1 = Math.min(W * .1, H * .065);
+  const r = r0 + (r1 - r0) * m, n = 1 - m;
+  const mx = n * n * W * .5 + 2 * n * m * W * .22 + m * m * (W - r1 - 16) + shift * .3;
+  const my = n * n * H * 1.02 + 2 * n * m * H * .3 + m * m * (r1 + 14);
+  const halo = r * (3.3 + Math.sin(now / 1300) * .35);
+  sky.globalAlpha = .9;
+  sky.drawImage(moonGlow, mx - halo, my - halo, halo * 2, halo * 2);
+  sky.globalAlpha = 1;
+  sky.drawImage(moonPic, mx - r, my - r, r * 2, r * 2);
+
+  // Thin clouds passing the moon
+  clouds.forEach(c => {
+    c.x -= .0004 * step / c.s;
+    if (c.x < -.5) c.x = 1.2;
+    const size = Math.min(W * .6, 340) * c.s;
+    sky.globalAlpha = .7;
+    sky.drawImage(cloudPic, c.x * W, c.y * H - size * .25, size, size * .5);
+  });
+
+  if (!calm) {
+    lanterns.forEach(l => {
+      l.y -= .0008 * l.depth * step;
+      if (l.y < -.12) { l.y = 1.12; l.x = Math.random(); }
+      const size = 90 * l.depth;
+      sky.globalAlpha = .35 + l.depth * .4;
+      sky.drawImage(lanternPic, l.x * W + Math.sin(now / 1900 + l.a) * 16 + shift * l.depth - size / 2,
+        l.y * H - size / 2, size, size);
+    });
+
+    if (!meteor && now > nextMeteor) meteor = { x: rnd(-.1, .6) * W, y: rnd(0, .35) * H, life: 1 };
+    if (meteor) {
+      meteor.x += 9 * step; meteor.y += 4.5 * step; meteor.life -= .017 * step;
+      if (meteor.life <= 0) { meteor = null; nextMeteor = now + rnd(900, 2800); }
+      else {
+        const tail = sky.createLinearGradient(meteor.x, meteor.y, meteor.x - 140, meteor.y - 70);
+        tail.addColorStop(0, "#ffffff");
+        tail.addColorStop(1, "rgba(255,255,255,0)");
+        sky.globalAlpha = meteor.life;
+        sky.strokeStyle = tail;
+        sky.lineWidth = 2.4;
+        sky.lineCap = "round";
+        sky.beginPath();
+        sky.moveTo(meteor.x, meteor.y);
+        sky.lineTo(meteor.x - 140, meteor.y - 70);
+        sky.stroke();
+      }
+    }
+  }
+
+  sky.fillStyle = "#ffe98a";
+  flies.forEach(f => {
+    const time = calm ? 0 : now;
+    const x = f.x * W + Math.sin(time / 1700 + f.a) * 34, y = f.y * H + Math.cos(time / 1300 + f.a * 2) * 20;
+    const light = Math.max(0, Math.sin(now / 700 + f.a * 3));
+    sky.globalAlpha = light * .25;
+    sky.beginPath(); sky.arc(x, y, 7, 0, 6.29); sky.fill();
+    sky.globalAlpha = light;
+    sky.beginPath(); sky.arc(x, y, 1.8, 0, 6.29); sky.fill();
+  });
+  sky.globalAlpha = 1;
+}
+
+// ---------- Golden sparks ----------
+function form(w) {
+  word = w;
+  const o = document.createElement("canvas");
+  o.width = W; o.height = H;
+  const x = o.getContext("2d"), font = s => `${s}px "Yatra One", Georgia, serif`;
+  x.font = font(100);
+  x.font = font(Math.min(100 * Math.min(W * .8, 740) / x.measureText(w).width, H * .2));
+  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fff";
+  x.fillText(w, W / 2, H * .19);
+  const data = x.getImageData(0, 0, o.width, o.height).data, found = [];
+  for (let j = 0; j < o.height; j += 2)
+    for (let i = 0; i < o.width; i += 2)
+      if (data[(j * o.width + i) * 4 + 3] > 128) found.push([i, j]);
+  P.forEach(p => p.t = found.length ? found[Math.floor(Math.random() * found.length)] : null);
+}
+function traceHeart() {
+  const h = $("heart"), size = h.offsetWidth, left = (W - size) / 2, top = h.offsetTop;
+  P.forEach((p, i) => {
+    if (i % 5 > 1) return;               // the other sparks keep writing her name
+    const n = Math.floor(Math.random() * pts.length), k = Math.random();
+    const a = pts[n], b = pts[(n + 1) % pts.length];
+    p.t = [left + (a[0] + (b[0] - a[0]) * k) * size / 100 + rnd(-4.5, 4.5),
+           top + (a[1] + (b[1] - a[1]) * k) * size / 100 + rnd(-4.5, 4.5)];
+  });
+}
+function draw(now) {
+  if (!running) return;
+  paintSky(now);
+  ctx.clearRect(0, 0, W, H);
+  P.forEach(p => {
+    if (p.t) {
+      p.x += (p.t[0] + Math.sin(now / 600 + p.a) - p.x) * p.e;
+      p.y += (p.t[1] + Math.cos(now / 700 + p.a) - p.y) * p.e;
+    }
+    ctx.globalAlpha = .75 + Math.sin(now / 400 + p.a) * .25;
+    ctx.fillStyle = p.c;
+    ctx.fillRect(p.x, p.y, p.s, p.s);
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+
+// ---------- Heart of stars ----------
+let sayTimer, lit = 0;
+function say(t) {
+  clearTimeout(sayTimer);
+  $("text").classList.add("out");
+  sayTimer = setTimeout(() => {
+    $("text").textContent = t;
+    $("text").classList.remove("out");
+  }, 380);
+}
+$("fill").setAttribute("points", pts.map(p => p.join()).join(" "));
+const edges = pts.map((a, i) => {
+  const b = pts[(i + 1) % pts.length], l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  l.setAttribute("x1", a[0]); l.setAttribute("y1", a[1]);
+  l.setAttribute("x2", b[0]); l.setAttribute("y2", b[1]);
+  $("lineArt").appendChild(l);
+  return l;
+});
+const stars = pts.map((p, i) => {
+  const b = document.createElement("button");
+  b.className = "star";
+  b.style.left = p[0] + "%";
+  b.style.top = p[1] + "%";
+  b.setAttribute("aria-label", "Star " + (i + 1));
+  b.innerHTML = `<svg viewBox="0 0 60 60" style="animation-delay:-${i * .5}s">
+    <path d="M30 2Q33 27 58 30Q33 33 30 58Q27 33 2 30Q27 27 30 2Z"/></svg>`;
+  $("heart").appendChild(b);
+  return b;
+});
+stars.forEach(b => b.onclick = () => {
+  if (b.dataset.line === undefined) {
+    b.dataset.line = lit++;
+    b.classList.add("lit");
+    $("glow").style.opacity = lit / pts.length;
+    edges.forEach((l, n) => {
+      if (stars[n].dataset.line !== undefined && stars[(n + 1) % pts.length].dataset.line !== undefined)
+        l.classList.add("on");
+    });
+    if (lit === pts.length) {
+      heartDone = true;
+      $("heart").classList.add("full");
+      traceHeart();
+      notes.forEach((n, k) => bell(n, .3 + k * .16));
+      setTimeout(() => $("next").hidden = false, 2800);
+    }
+  }
+  say(lines[b.dataset.line]);
+  bell(notes[b.dataset.line]);
+});
+
+// ---------- Hearts rising in the yellow scene ----------
+for (let i = 0; i < 16; i++) {
+  const h = document.createElement("span"), time = rnd(9, 18);
+  h.className = "up";
+  h.textContent = "♥";
+  h.style.cssText = `left:${rnd(0, 96)}%;font-size:${rnd(20, 58)}px;` +
+    `color:${["#ffffff", "#ff7d9c", "#ff9d3d"][i % 3]};` +
+    `animation-duration:${time}s;animation-delay:-${rnd(0, time)}s`;
+  $("rays").after(h);
+}
+
+// ---------- Uthak baithak ----------
+let squats = 0;
+$("upper").addEventListener("animationiteration", e => {
+  if (e.target === $("upper")) $("num").textContent = ++squats;
+});
+function speak(t) {
+  const b = $("bubble");
+  b.textContent = t;
+  b.classList.remove("new");
+  void b.offsetWidth;
+  b.classList.add("new");
+}
+$("next").onclick = async () => {
+  $("next").disabled = true;
+  speak(askText);
+  squats = 0;
+  $("num").textContent = 0;
+  $("fun").classList.add("show");
+  tone(200, 900, .7, .1);
+  await wait(1500);
+  running = false;
+  $("night").hidden = true;
+};
+
+// ---------- Runaway button ----------
+const no = $("no"), yes = $("yes");
+let runs = 0, lastRun = 0;
+
+function placeNo() {
+  const old = no.getBoundingClientRect(), w = no.offsetWidth, h = no.offsetHeight;
+  const blocked = [yes, $("bubble")].map(e => e.getBoundingClientRect());
+  let x, y;
+  for (let i = 0; i < 60; i++) {
+    x = 12 + Math.random() * Math.max(0, innerWidth - w - 24);
+    y = 16 + Math.random() * Math.max(0, innerHeight - h - 50);
+    const far = Math.hypot(x - old.left, y - old.top) > 130;
+    const clear = blocked.every(r =>
+      x + w < r.left - 10 || x > r.right + 10 || y + h < r.top - 10 || y > r.bottom + 10);
+    if (far && clear) break;
+  }
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+}
+function runAway() {
+  if (runs >= dodges.length || Date.now() - lastRun < 350) return;
+  lastRun = Date.now();
+  const [label, speech] = dodges[runs++];
+  speak(speech);
+  yes.style.transform = `scale(${1 + runs * .05})`;
+  if (no.parentNode !== $("fun")) {
+    const r = no.getBoundingClientRect();
+    $("fun").appendChild(no);
+    no.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px`;
+    no.getBoundingClientRect();
+  }
+  no.textContent = label;
+  if (runs === dodges.length) {          // tired: it falls off the screen
+    tone(700, 90, .9, .14);
+    no.animate([{ transform: "none" }, { transform: "translateY(-30px) rotate(-12deg)", offset: .25 },
+      { transform: `translateY(${innerHeight}px) rotate(160deg)` }],
+      { duration: 1200, easing: "ease-in", fill: "forwards" }).onfinish = () => no.remove();
+    return;
+  }
+  tone(300, 850, .18, .12);
+  placeNo();
+}
+no.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") runAway(); });
+no.addEventListener("pointerdown", e => { e.preventDefault(); runAway(); });
+no.addEventListener("click", runAway);
+
+// ---------- Forgiven ----------
+function party(amount) {
+  const items = ["💖", "🌸", "🎉", "✨", "🌼"];
+  for (let i = 0; i < amount; i++) {
+    const s = document.createElement("span");
+    s.className = "fall";
+    s.textContent = items[i % items.length];
+    s.style.left = rnd(0, 94) + "%";
+    s.style.fontSize = rnd(18, 40) + "px";
+    document.body.appendChild(s);
+    s.animate([{ transform: "none" },
+      { transform: `translate(${rnd(-50, 50)}px,${innerHeight + 130}px) rotate(${rnd(-360, 360)}deg)` }],
+      { duration: rnd(2600, 5200), delay: rnd(0, 1500), fill: "both" })
+      .onfinish = () => s.remove();
+  }
+}
+yes.onclick = () => {
+  no.remove();
+  $("choices").hidden = true;
+  $("count").hidden = true;
+  $("ask").classList.add("happy");
+  $("title").textContent = "Yayyy!";
+  speak(yesText);
+  if ($("us")) $("us").hidden = false;
+  $("toWheel").hidden = false;
+  notes.forEach((n, i) => bell(n, i * .14));
+  party(60);
+};
+
+// ---------- Punishment wheel ----------
+const slice = 360 / punishments.length;
+const wheelColors = ["#ff5c7c", "#21a898", "#ff9447", "#8656c9"];
+let turnNow = 0;
+$("wheel").style.background = "conic-gradient(" + punishments.map((_, i) =>
+  `${wheelColors[i % 4]} ${i * slice}deg ${(i + 1) * slice}deg`).join(",") + ")";
+punishments.forEach(([icon], i) => {
+  const s = document.createElement("span");
+  s.textContent = icon;
+  s.style.transform = `rotate(${i * slice + slice / 2}deg)`;
+  $("wheel").appendChild(s);
+});
+$("toWheel").onclick = () => {
+  $("ask").hidden = true;
+  $("punish").hidden = false;
+  $("fun").scrollTop = 0;
+  $("result").textContent = "Forgiveness isn't free. Spin, and I'll do whatever it says.";
+};
+$("spin").onclick = async () => {
+  const pick = Math.floor(Math.random() * punishments.length);
+  $("spin").disabled = true;
+  $("send").hidden = true;
+  $("result").textContent = "My wallet is scared...";
+  turnNow += 1800 - turnNow % 360 + 360 - (pick * slice + slice / 2) + rnd(-.3, .3) * slice;
+  $("wheel").style.transform = `rotate(${turnNow}deg)`;
+  for (let i = 0; i < 14; i++) tone(700, 500, .05, .07, i * i * .018);
+  await wait(4200);
+  $("result").textContent = punishments[pick][1];
+  $("send").href = `https://wa.me/${myWhatsApp}?text=` +
+    encodeURIComponent("You are forgiven! Your punishment: " + punishments[pick][0] + " " +
+      punishments[pick][1].split("!")[0] + "!");
+  $("send").hidden = false;
+  $("spin").textContent = "I want more, spin again";
+  $("spin").disabled = false;
+  bell(notes[4]); party(30);
+};
+
+// ---------- Opening ----------
+(async () => {
+  resize();
+  P = Array.from({ length: W < 600 ? 1800 : 2800 }, () => ({
+    x: Math.random() * W, y: Math.random() * H, t: null,
+    a: rnd(0, 6.28), e: rnd(.035, .08), s: rnd(1, 2.6),
+    c: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  addEventListener("resize", resize);
+  requestAnimationFrame(draw);
+  try {
+    await Promise.race([document.fonts.load('80px "Yatra One"', "Anjali अंजलि"), wait(1500)]);
+  } catch (e) {}
+  await wait(900);   form("Anjali");
+  await wait(speed); form("अंजलि");
+  await wait(speed); form("Anjali"); say(intro);
+  await wait(700);   $("heart").classList.add("show");
+})();
+</script>
+</body>
+</html>
